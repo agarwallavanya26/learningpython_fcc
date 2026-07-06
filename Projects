@@ -1,0 +1,397 @@
+print("HELLO WORLD")
+colour = "red"
+print(colour)
+num = 6.0
+print(num)
+set = {1, 2, 3, 4, 5, 'numbers', 5.983}
+print(set)
+print(type(set))
+print(type(num))    
+list = [1, 2, 3, 4, 5, 'numbers', 5.983]
+print(list)
+print(type(list))
+tuple = (1, 2, 3, 4, 5, 'numbers', 5.983)
+print(tuple)
+print(type(tuple))
+isinstance(colour, int)
+isinstance(num, float)
+print(isinstance(colour, int))
+print('orange' in colour)
+print(len(colour))
+print(colour[2])
+lists= {'red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'}
+joined_my_str = ' '.join(lists)
+print(joined_my_str)
+
+
+
+
+// String Manipulation Example
+first_name = 'John'
+last_name = 'Doe'
+full_name = first_name + ' ' + last_name
+address = '123 Main Street'
+address += ', Apartment 4B'
+employee_age = 28
+employee_info = full_name + ' is ' + str(employee_age) + ' years old'
+print(employee_info)
+experience_years = 5
+experience_info = 'Experience: ' + str(experience_years) + ' years'
+print(experience_info)
+position = 'Data Analyst'
+salary = 75000
+employee_card = f'Employee: {full_name} | Age: {employee_age} | Position: {position} | Salary: ${salary}'
+print(employee_card)
+employee_code = 'DEV-2026-JD-001'
+department = employee_code[0:3]
+print(department)
+year_code = employee_code[4:8]
+print(year_code)
+initials = employee_code[9:11]
+print(initials)
+last_three = employee_code[-3:]
+print(last_three)
+
+
+
+
+
+
+
+// Arithmetic Operations Example
+running_total = 0
+
+num_of_friends = 4
+
+appetizers = 37.89
+main_courses = 57.34
+desserts = 39.39
+drinks = 64.21
+
+
+running_total = 0
+
+num_of_friends = 4
+
+appetizers = 37.89
+main_courses = 57.34
+desserts = 39.39
+drinks = 64.21
+
+running_total += appetizers + main_courses + desserts + drinks
+print('Total bill so far:', running_total)
+
+tip = running_total * 0.25
+print('Tip amount:', tip)
+
+running_total += tip
+print('Total with tip:', running_total)
+
+final_bill = running_total / num_of_friends
+print('Bill per person:', final_bill)
+
+each_pays = round(final_bill, 2)
+print('Each person pays:', each_pays)
+
+
+
+
+// Conditional Statements Example 
+base_price = 15
+age = 21
+seat_type = 'Gold'
+show_time = 'Evening'
+
+if age > 17:
+    print('User is eligible to book a ticket')
+
+if age >= 21:
+    print('User is eligible for Evening shows')
+else:
+    print('User is not eligible for Evening shows')
+
+is_member = False
+is_weekend = False
+
+discount = 0
+if is_member and age >= 21:
+    discount = 3
+    print('User qualifies for membership discount')
+else:
+    print('User does not qualify for membership discount')
+print('Discount:', discount)
+
+extra_charges = 0
+if is_weekend or show_time == 'Evening':
+    extra_charges = 2
+    print('Extra charges will be applied')
+else:
+    print('No extra charges will be applied')
+print('Extra charges:', extra_charges)
+
+if age >= 21 or age >= 18 and (show_time != 'Evening' or is_member):
+    print('Ticket booking condition satisfied')
+
+    service_charges = 0
+    if seat_type == 'Premium':
+        service_charges = 5
+    elif seat_type == 'Gold':
+        service_charges = 3
+    else:
+        service_charges = 1
+    print('Service charges:', service_charges)
+    final_price = base_price + extra_charges + service_charges - discount
+    print('Final price of ticket:', final_price)
+    
+else:
+    print('Ticket booking failed due to restrictions')
+
+
+// Nested If-Else Example
+distance_mi = 5
+is_raining = True
+has_bike =  True
+has_car = True
+has_ride_share_app = True
+if distance_mi == 0:
+    print(False)
+else:
+    if distance_mi <= 1 and is_raining == False:
+        print(True)
+
+    elif distance_mi > 1 and distance_mi <= 6 and has_bike == True and is_raining == False:
+        print(True)
+
+    elif distance_mi > 6 and (has_car == True or has_ride_share_app == True):
+        print(True)
+
+    else:
+        print(False)
+
+
+
+// Variable Scope Example
+def my_func():
+    my_var = 10 # Locally scoped to my_func
+    print(my_var)
+
+my_func() # 10
+
+my_var = 100
+
+def show_var():
+    print(my_var)
+
+show_var() # 100
+print(my_var) # 100
+
+
+
+
+// Function to calculate discounted price
+def apply_discount(price, discount):
+    if not isinstance(price, (int, float)):
+        return "The price should be a number"
+    if not isinstance(discount, (int, float)):
+        return "The discount should be a number"
+    if price <= 0:
+        return "The price should be greater than 0"
+    if discount < 0 or discount > 100:
+        return "The discount should be between 0 and 100"
+
+    return price - (price * discount / 100)
+
+print(apply_discount(100, 20))     # 80.0
+print(apply_discount(200, 50))     # 100.0
+print(apply_discount(50, 0))       # 50.0
+print(apply_discount(100, 100))    # 0.0
+print(apply_discount(74.5, 20.0))  # 59.6
+
+
+
+
+
+
+// Caesar Cipher Implementation
+def caesar(text, shift, encrypt=True):
+
+    if not isinstance(shift, int):
+        return 'Shift must be an integer value.'
+
+    if shift < 1 or shift > 25:
+        return 'Shift must be an integer between 1 and 25.'
+
+    alphabet = 'abcdefghijklmnopqrstuvwxyz'
+
+    if not encrypt:
+        shift = - shift
+    
+    shifted_alphabet = alphabet[shift:] + alphabet[:shift]
+    translation_table = str.maketrans(alphabet + alphabet.upper(), shifted_alphabet + shifted_alphabet.upper())
+    encrypted_text = text.translate(translation_table)
+    return encrypted_text
+    
+
+def encrypt(text, shift):
+    return caesar(text, shift)
+    
+def decrypt(text, shift):
+    return caesar(text, shift, encrypt=False)
+
+encrypted_text = 'Pbhentr vf sbhaq va hayvxryl cynprf.'
+decrypted_text = decrypt(encrypted_text, 13)
+print(encrypted_text)
+print(decrypted_text)
+
+
+
+
+
+def create_character(name, strength, intelligence, charisma):
+
+    if not isinstance(name, str):
+       return 'The character name should be a string'
+
+    
+    if name == '':                        
+        return 'The character should have a name'
+    if len(name) > 10:
+        return 'The character name is too long'
+
+    if ' ' in name: 
+        return 'The character name should not contain spaces'
+    
+
+    if not isinstance(strength, int) or not isinstance(intelligence, int) or not isinstance(charisma, int):
+        return 'All stats should be integers'
+
+
+    if strength < 1 or intelligence < 1 or charisma < 1:
+        return 'All stats should be no less than 1'
+    if strength < 1 and intelligence < 1 and charisma < 1:
+        return 'All stats should be no less than 1'
+
+    if strength > 4 or intelligence > 4 or charisma > 4:
+        return 'All stats should be no more than 4'
+    if strength > 4 and intelligence > 4 and charisma > 4:
+        return 'All stats should be no more than 4'
+
+    if strength+intelligence+charisma != 7:
+        return 'The character should start with 7 points'
+    full_dot = '●'
+    empty_dot = '○'
+
+    str_bar = full_dot * strength + empty_dot * (10 - strength)
+    int_bar = full_dot * intelligence + empty_dot * (10 - intelligence)
+    cha_bar = full_dot * charisma + empty_dot * (10 - charisma)
+
+    return f'{name}\nSTR {str_bar}\nINT {int_bar}\nCHA {cha_bar}'
+
+
+
+
+
+
+//
+import datetime
+
+class Email:
+    def __init__(self, sender, receiver, subject, body):
+        self.sender = sender
+        self.receiver = receiver
+        self.subject = subject
+        self.body = body
+        self.timestamp = datetime.datetime.now()
+        self.read = False
+
+    def mark_as_read(self):
+        self.read = True
+
+    def display_full_email(self):
+        self.mark_as_read()
+        print('\n--- Email ---')
+        print(f'From: {self.sender.name}')
+        print(f'To: {self.receiver.name}')
+        print(f'Subject: {self.subject}')
+        print(f"Received: {self.timestamp.strftime('%Y-%m-%d %H:%M')}")
+        print(f'Body: {self.body}')
+        print('------------\n')
+
+    def __str__(self):
+        status = 'Read' if self.read else 'Unread'
+        return f"[{status}] From: {self.sender.name} | Subject: {self.subject} | Time: {self.timestamp.strftime('%Y-%m-%d %H:%M')}"
+
+class User:
+    def __init__(self, name):
+        self.name = name
+        self.inbox = Inbox()
+
+    def send_email(self, receiver, subject, body):
+        email = Email(sender=self, receiver=receiver, subject=subject, body=body)
+        receiver.inbox.receive_email(email)
+        print(f'Email sent from {self.name} to {receiver.name}!\n')
+
+    def check_inbox(self):
+        print(f"\n{self.name}'s Inbox:")
+        self.inbox.list_emails()
+
+    def read_email(self, index):
+        self.inbox.read_email(index)
+
+    def delete_email(self, index):
+        self.inbox.delete_email(index)
+
+class Inbox:
+    def __init__(self):
+        self.emails = []
+
+    def receive_email(self, email):
+        self.emails.append(email)
+
+    def list_emails(self):
+        if not self.emails:
+            print('Your inbox is empty.\n')
+            return
+        print('\nYour Emails:')
+        for i, email in enumerate(self.emails, start=1):
+            print(f'{i}. {email}')
+
+    def read_email(self, index):
+        if not self.emails:
+            print('Inbox is empty.\n')
+            return
+        actual_index = index - 1
+        if actual_index < 0 or actual_index >= len(self.emails):
+            print('Invalid email number.\n')
+            return
+        self.emails[actual_index].display_full_email()
+
+    def delete_email(self, index):
+        if not self.emails:
+            print('Inbox is empty.\n')
+            return
+        actual_index = index - 1
+        if actual_index < 0 or actual_index >= len(self.emails):
+            print('Invalid email number.\n')
+            return
+        del self.emails[actual_index]
+        print('Email deleted.\n')
+
+def main():
+    tory = User('Tory')
+    ramy = User('Ramy')        
+    
+    tory.send_email(ramy, 'Hello', 'Hi Ramy, just saying hello!')
+    ramy.send_email(tory, 'Re: Hello', 'Hi Tory, hope you are fine.')
+    ramy.check_inbox()
+
+    # Ramy reads the first email
+    ramy.read_email(1)
+
+    # Ramy deletes the first email
+    ramy.delete_email(1)
+
+    # Ramy checks his inbox again to see the changes
+    ramy.check_inbox()    
+if __name__ == '__main__':
+    main()
